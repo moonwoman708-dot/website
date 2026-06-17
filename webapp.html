@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Career Match Quiz</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            background: white;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h3 {
+            margin-top: 25px;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007BFF;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Business Career Match Quiz</h1>
+    <p>Answer a few questions to see which business field might fit you best.</p>
+
+    <h3>1. What sounds most interesting?</h3>
+    <input type="radio" name="q1" value="marketing"> Creating ads and branding<br>
+    <input type="radio" name="q1" value="finance"> Working with numbers and investments<br>
+    <input type="radio" name="q1" value="hr"> Helping people grow professionally<br>
+    <input type="radio" name="q1" value="analytics"> Solving problems with data<br>
+
+    <h3>2. What skill best describes you?</h3>
+    <input type="radio" name="q2" value="marketing"> Creativity<br>
+    <input type="radio" name="q2" value="finance"> Attention to detail<br>
+    <input type="radio" name="q2" value="hr"> Communication<br>
+    <input type="radio" name="q2" value="analytics"> Critical thinking<br>
+
+    <h3>3. What type of work environment sounds best?</h3>
+    <input type="radio" name="q3" value="marketing"> Fast-paced and creative<br>
+    <input type="radio" name="q3" value="finance"> Structured and analytical<br>
+    <input type="radio" name="q3" value="hr"> Team-oriented and people-focused<br>
+    <input type="radio" name="q3" value="analytics"> Problem-solving and research<br>
+
+    <br>
+    <button onclick="showResult()">Find My Career Match</button>
+
+    <div id="result"></div>
+
+    <div class="back-link">
+        <a href="index.html">← Back to Home Page</a>
+    </div>
+</div>
+
+<script>
+function showResult() {
+    let scores = {
+        marketing: 0,
+        finance: 0,
+        hr: 0,
+        analytics: 0
+    };
+
+    let answers = [
+        document.querySelector('input[name="q1"]:checked'),
+        document.querySelector('input[name="q2"]:checked'),
+        document.querySelector('input[name="q3"]:checked')
+    ];
+
+    if (answers.includes(null)) {
+        document.getElementById("result").innerHTML =
+            "Please answer all questions.";
+        return;
+    }
+
+    answers.forEach(answer => {
+        scores[answer.value]++;
+    });
+
+    let topCareer = Object.keys(scores).reduce((a, b) =>
+        scores[a] > scores[b] ? a : b
+    );
+
+    let resultText = "";
+
+    switch(topCareer) {
+        case "marketing":
+            resultText = "You may enjoy a career in Marketing or Brand Management!";
+            break;
+        case "finance":
+            resultText = "You may enjoy a career in Finance or Investment Analysis!";
+            break;
+        case "hr":
+            resultText = "You may enjoy a career in Human Resources or Recruiting!";
+            break;
+        case "analytics":
+            resultText = "You may enjoy a career in Business Analytics or Consulting!";
+            break;
+    }
+
+    document.getElementById("result").innerHTML = resultText;
+}
+</script>
+
+</body>
+</html> 

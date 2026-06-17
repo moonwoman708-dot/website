@@ -1,0 +1,59 @@
+/* Modify style */
+header{
+    color: mediumblue
+}
+body {
+    background-color: antiquewhite;
+    font-family: 'Arial', sans-serif;
+    font-size: 18px !important;
+    text-decoration: none !important;
+}
+.bg-primary {
+    --bs-bg-opacity: 1;
+    background-color:cadetblue !important;
+}
+.text-primary {
+    --bs-text-opacity: 1;
+    color: cadetblue !important;
+}
+a {
+    color:navy !important;
+}
+a:hover {
+    color:mediumblue !important;
+}
+a:visited {
+    color:rebeccapurple !important;
+}
+a{
+    text-decoration: none !important;
+    font-weight: bold !important;
+    font-size: 20px !important;
+
+}
+.italic {
+    font-style: italic !important;
+}
+.inprogress {
+    color:darkturquoise !important;
+    font-weight: bold !important;
+}
+.underline {
+    text-decoration: underline !important;
+}
+.box {
+    border: 1px solid black !important;
+    padding: 10px !important;
+    margin: 10px !important;
+}
+.tiny {
+    font-size: 14px !important;
+}
+.center {
+    text-align: center !important;
+}
+.center-image {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
